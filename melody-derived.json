@@ -1,0 +1,55 @@
+{
+  "address": "0xD45884e39270769b6500cFb336B7c6e2Afb4f63a",
+  "keccak": "0x9d48197b6f6668915f66152cef9c80113e53cb165461ad9909f78e4590dfc22c",
+  "notes": [
+    {
+      "i": 1,
+      "name": "E5",
+      "midi": 76,
+      "beats": 1
+    },
+    {
+      "i": 2,
+      "name": "E4",
+      "midi": 64,
+      "beats": 0.5
+    },
+    {
+      "i": 3,
+      "name": "C5",
+      "midi": 72,
+      "beats": 1
+    },
+    {
+      "i": 4,
+      "name": "G4",
+      "midi": 67,
+      "beats": 0.5
+    },
+    {
+      "i": 5,
+      "name": "D4",
+      "midi": 62,
+      "beats": 1
+    },
+    {
+      "i": 6,
+      "name": "E4",
+      "midi": 64,
+      "beats": 0.5
+    },
+    {
+      "i": 7,
+      "name": "A4",
+      "midi": 69,
+      "beats": 0.5
+    },
+    {
+      "i": 8,
+      "name": "C5",
+      "midi": 72,
+      "beats": 1
+    }
+  ],
+  "totalBeats": 6
+}
