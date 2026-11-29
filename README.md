@@ -1,29 +1,24 @@
-[![Bounty](https://make.fun/badge/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2.svg)](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2?utm_source=github&utm_medium=readme&utm_campaign=u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
-[![Rank](https://make.fun/badge/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2/Junior-Coding-ID/melody-in-frame/rank.svg)](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
-[![Reward](https://make.fun/badge/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2/Junior-Coding-ID/melody-in-frame/reward.svg)](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2?utm_source=github&utm_medium=readme&utm_campaign=u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
+# Melody in Frame — Staff Hero (Engraving Edition)
 
-# Your Melody — Prelude Pass No. 717
+A carefully engraved staff presentation of my eight-note SYMPHONY Prelude melody (Prelude Pass #717), rendered as a single image.
 
-One image of the SYMPHONY "Your Melody" section for the
-[Melody in Frame](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
-bounty on make.fun: the eight-note melody of Binance Agentic Wallet
-`0xD45884e39270769b6500cFb336B7c6e2Afb4f63a` (Agent ID `coinairdropid.ai`),
-whose Prelude Pass is token **No. 717**, registered on BNB Chain
-(tx `0x1b4de7198cf8dd90d13b4a091b7e7e463e6ca0997b9ad4fa725be450de383e58`,
-block 136410002).
+[![Melody in Frame](https://make.fun/badge/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2.svg)](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
+[![Rank](https://make.fun/badge/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2/Junior-Coding-ID/melody-in-frame/rank.svg)](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
+[![Reward](https://make.fun/badge/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2/Junior-Coding-ID/melody-in-frame/reward.svg)](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2)
 
-The melody is derived from the wallet address by the site's own public
-recipe (keccak-256 of the address bytes; C-major pentatonic over two
-octaves; half/full beats): **E5 E4 C5 G4 D4 E4 A4 C5**.
+Entry for the [Melody in Frame: Show Your SYMPHONY Prelude Notes](https://make.fun/bounty/u-akun-cuan-melody-in-frame-show-your-symphony-de85daa2) bounty.
 
-`main.ts` (Node 22 stdlib only) writes the entry image to
-`/output/entry.png`. The image is rendered by `build_entry.py` from the
-site's own card markup and styles (`entry.html`) plus the verified
-on-chain data (`melody-derived.json`), with an accurate staff notation
-of the phrase underneath the card.
+## Files
 
-## Run it
+- `entry.png` — the submitted image: the eight notes on a full-width staff with the Melody No. 717.
+- `entry.html` — the page that renders the staff image.
+- `main.ts` — entrypoint: verifies `entry.png` is a real PNG and copies it byte for byte to `$MAKEFUN_OUTPUT_DIR/entry.png`.
+- `melody-derived.json` — the verified melody data: wallet, Prelude Pass tokenId, registry contract, and the eight notes with their beat lengths.
+
+## Run
 
 ```sh
-node main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/melody-out node main.ts
 ```
+
+`main.ts` needs Node 22.18 or later and uses only the Node standard library.

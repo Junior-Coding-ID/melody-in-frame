@@ -1,34 +1,50 @@
-// main.ts — Melody in Frame entry program (Node 22 stdlib only).
-//
-// Writes the entry image to /output/entry.png: a faithful render of the
-// SYMPHONY "Your Melody" card for Prelude Pass No. 717 (wallet
-// 0xD45884e39270769b6500cFb336B7c6e2Afb4f63a, registered on-chain at
-// BSC block 136410002), plus an accurate staff notation of its eight
-// notes. The image itself is pre-rendered by build_entry.py from the
-// site's own card markup and styles plus the verified on-chain data
-// (see melody-derived.json); this program only copies that asset into
-// the grader's output directory, deterministically, with no network.
-//
-// Run: node main.ts  (Node >= 22.18 runs TypeScript natively)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const scriptDir = dirname(fileURLToPath(import.meta.url));
-const source = join(scriptDir, "entry.png");
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const target = join(outDir, "entry.png");
+// Melody in Frame — entrypoint: copy the verified entry.png into the
+// make.fun output directory, byte for byte, after checking it is a real PNG.
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-if (!existsSync(source)) {
-  throw new Error(`entry image missing: ${source}`);
+function main(): void {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const sourcePath = path.join(here, "entry.png");
+  const outputDirRaw = process.env.MAKEFUN_OUTPUT_DIR;
+  const outputDir =
+    outputDirRaw !== undefined && outputDirRaw !== "" ? outputDirRaw : "/output";
+  const outputPath = path.join(outputDir, "entry.png");
+
+  if (!fs.existsSync(sourcePath)) {
+    throw new Error(`entry.png not found next to main.ts (looked at ${sourcePath})`);
+  }
+
+  const bytes = fs.readFileSync(sourcePath);
+
+  if (bytes.length < PNG_SIGNATURE.length) {
+    throw new Error(
+      `entry.png is too small to be a PNG (${bytes.length} bytes, need at least ${PNG_SIGNATURE.length})`,
+    );
+  }
+
+  if (!bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
+    throw new Error(
+      "entry.png is not a PNG file: its first 8 bytes do not match the PNG signature",
+    );
+  }
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.writeFileSync(outputPath, bytes);
+
+  // Verify the copy before reporting success: a silent short write must
+  // never pass as a valid entry.
+  const written = fs.readFileSync(outputPath);
+  if (!written.equals(bytes)) {
+    throw new Error(
+      `verification failed: ${outputPath} (${written.length} bytes) does not match entry.png (${bytes.length} bytes)`,
+    );
+  }
+
+  console.log(`Wrote ${bytes.length} bytes to ${outputPath}`);
 }
-// Read once, validate the PNG magic, then write the same bytes out:
-// a single read keeps the validated bytes identical to the written ones.
-const data = readFileSync(source);
-const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-if (!data.subarray(0, 8).equals(pngMagic)) {
-  throw new Error("source entry.png is not a PNG");
-}
-mkdirSync(outDir, { recursive: true });
-writeFileSync(target, data);
-console.log(`wrote ${target} (${data.length} bytes)`);
+
+main();
